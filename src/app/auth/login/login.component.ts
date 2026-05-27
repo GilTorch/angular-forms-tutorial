@@ -12,15 +12,17 @@ export class LoginComponent {
 
   onSubmit(formData: NgForm){
     
- console.log(formData.form);
-    if(formData.form.valid){
-
-      const enteredEmail = formData.form.value.email;
-      const enteredPassword = formData.form.value.password;
-  
-      // console.log(enteredEmail, enteredPassword);
-      console.log(formData);
+    if(formData.form.invalid){
+      return;
     }
+    const enteredEmail = formData.form.value.email;
+    const enteredPassword = formData.form.value.password;
+
+    // console.log(enteredEmail, enteredPassword);
+    console.log(formData);
+
+    formData.form.reset();
+
 
   }
 }
