@@ -23,10 +23,12 @@ export class LoginComponent {
       if(savedForm){
         const loadedFormData = JSON.parse(savedForm);
         const savedEmail = loadedFormData.email;
-        this.form().setValue({
-          email: savedEmail,
-          password: ''
-        })
+        setTimeout(() => {
+          this.form().setValue({
+            email: savedEmail,
+            password: ''
+          })
+        },1)
       }
       
       const subscription = this.form().valueChanges?.pipe(debounceTime(500)).subscribe({
